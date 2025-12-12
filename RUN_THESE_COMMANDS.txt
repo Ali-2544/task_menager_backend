@@ -1,0 +1,53 @@
+===========================================
+COMMANDS TO FIX PRISMA ERRORS
+===========================================
+
+CHOOSE ONE OPTION BELOW:
+
+OPTION 1: Install Docker (Recommended)
+--------------------------------------
+sudo snap install docker
+cd "/home/oracle/Desktop/work/Assignment/Task Manager/backend"
+docker-compose up -d
+npm run migrate
+npm run dev
+
+OPTION 2: Install PostgreSQL Locally
+--------------------------------------
+sudo apt-get update
+sudo apt-get install postgresql postgresql-contrib
+sudo systemctl start postgresql
+
+# Create database
+sudo -u postgres psql << 'SQL'
+CREATE USER taskmanager WITH PASSWORD 'taskmanager123';
+CREATE DATABASE taskmanager OWNER taskmanager;
+GRANT ALL PRIVILEGES ON DATABASE taskmanager TO taskmanager;
+\q
+SQL
+
+# Then run migrations
+cd "/home/oracle/Desktop/work/Assignment/Task Manager/backend"
+npm run migrate
+npm run dev
+
+===========================================
+AFTER DATABASE IS RUNNING:
+===========================================
+
+1. Generate Prisma Client:
+   npm run prisma:generate
+
+2. Run Migrations:
+   npm run migrate
+
+3. (Optional) Seed Database:
+   npm run seed
+
+4. Test Prisma Studio:
+   npx prisma studio
+
+5. Start Backend:
+   npm run dev
+
+===========================================
